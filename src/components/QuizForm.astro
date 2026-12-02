@@ -20,7 +20,7 @@ const { card = false, intro = false, askService = false } = Astro.props;
 // With the service question, later questions follow the answer (each `show`).
 // Without it, keep only the questions for the default service (Meta ads).
 const questions = askService
-  ? [quiz.service, ...quiz.questions.filter((q) => !q.adsPageOnly)]
+  ? [quiz.service, ...quiz.questions]
   : quiz.questions.filter((q) => [q.show, q.showOnly].every((w) => !w || !w.service || w.service.includes(quiz.serviceDefault)));
 // Which earlier answers a question depends on (read by the script)
 const showRule = (q: (typeof questions)[number]) =>
@@ -50,6 +50,8 @@ const total = questions.length;
     <!-- Filled in on submit from the answers: who to call first -->
     <input type="hidden" name="priority" value="" data-priority-field />
     {!askService && <input type="hidden" name="service" value={quiz.serviceDefault} />}
+    {/* Lead source; on the website quiz the script fills it in from ?src= */}
+    <input type="hidden" name="source" value={askService ? quiz.sources.website : quiz.sources.landing} data-source-field data-src-map={askService ? JSON.stringify(quiz.sources.bySrc) : undefined} />
     {/* Both quizzes post to the same Netlify form, so list every field here too (Netlify registers fields from the HTML) */}
     {!askService && quiz.questions.filter((q) => !questions.includes(q)).map((q) => <input type="hidden" name={q.name} value="" />)}
     <p hidden><label>Leave this empty: <input name="hp_check" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-form-type="other" /></label></p>
@@ -455,8 +457,9 @@ const total = questions.length;
         // Meta optimizes for Lead, so only Hot and Warm leads count as one;
         // "Not a fit" gets its own event (useful to see and to exclude)
         const fbq = (window as unknown as { fbq?: Fbq }).fbq;
-        if (priority === rules.labels.notFit) fbq?.("trackCustom", "UnqualifiedLead");
-        else fbq?.("track", "Lead");
+        const tag = { content_name: sourceField.value };
+        if (priority === rules.labels.notFit) fbq?.("trackCustom", "UnqualifiedLead", tag);
+        else fbq?.("track", "Lead", tag);
         const first = (new FormData(form).get("name") as string).trim().split(/\s+/)[0];
         if (first) form.querySelector<HTMLElement>("[data-done-title]")!.textContent = `You're all set, ${first}`;
         // Fill the last segment and flash the whole bar, then show the confirmation
@@ -478,6 +481,13 @@ const total = questions.length;
 
     // Coming from a service page (/quiz/?service=websites): tick that service
     // so they only need to press Next (they can still add or change it)
+    const sourceField = form.querySelector<HTMLInputElement>("[data-source-field]")!;
+    if (sourceField.dataset.srcMap) {
+      let src = (new URLSearchParams(location.search).get("src") ?? "").toLowerCase();
+      try { src ||= sessionStorage.getItem("adg_src") ?? ""; } catch { /* storage blocked */ }
+      const named = (JSON.parse(sourceField.dataset.srcMap) as Record<string, string>)[src];
+      if (named) sourceField.value = named;
+    }
     if (root.dataset.serviceSlugs) {
       const slug = new URLSearchParams(location.search).get("service") ?? "";
       const value = (JSON.parse(root.dataset.serviceSlugs) as Record<string, string>)[slug];

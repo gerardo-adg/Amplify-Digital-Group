@@ -13,8 +13,6 @@ export type Question = {
   show?: Record<string, string[]>;
   // Like `show`, but every answer must be one of these (e.g. only "A Website" picked)
   showOnly?: Record<string, string[]>;
-  // Asked on the Meta ads landing page only
-  adsPageOnly?: boolean;
   display?: Record<string, { label: string; sub?: string }>;
 };
 type When = Record<string, string[]>;
@@ -41,6 +39,10 @@ export const quiz = {
     },
   } satisfies Question,
   serviceDefault: "Meta Ads",
+  // Where each lead came from: sent to Netlify as "source" and to the Meta
+  // Pixel as content_name, so organic and paid leads can be told apart.
+  // The website quiz reads ?src= from the link (use /quiz/?src=instagram in the bio).
+  sources: { landing: "Meta ads landing page", website: "Website", bySrc: { instagram: "Instagram" } as Record<string, string> },
   // Service page slug -> answer to pre-check, from links like /quiz/?service=websites
   serviceBySlug: { "meta-ads": "Meta Ads", content: "High-Quality Content", websites: "A Website" } as Record<string, string>,
   // Every question qualifies the lead. Easy ones first; the money questions
@@ -69,14 +71,6 @@ export const quiz = {
       show: { service: ["A Website"] },
       q: "Do you have a website right now?",
       options: ["No, I Don't Have One", "Yes, but It's Outdated", "Yes, but It Doesn't Bring in Calls"],
-    },
-    // Only on the ads landing page (/start/); the website quiz skips it
-    {
-      name: "annual_revenue",
-      adsPageOnly: true,
-      q: "What's your annual revenue?",
-      help: "A ballpark is fine, and it stays between us.",
-      options: ["Under $500K", "$500K–$1M", "$1M–$5M", "Over $5M"],
     },
     // One budget question at most. Monthly for ads and/or content (even if
     // they also want a website); the one-time website budget only when a

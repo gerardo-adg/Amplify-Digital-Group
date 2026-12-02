@@ -49,6 +49,8 @@ const og = new URL("/og.png", site.url).href;
 
     <script is:inline>document.documentElement.classList.add("js")</script>
     {Object.keys(schema).length > 0 && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    <!-- Remember ?src= (e.g. the Instagram bio link) for the rest of the visit, so the quiz can tag the lead -->
+    <script is:inline>try{var s=new URLSearchParams(location.search).get("src");if(s)sessionStorage.setItem("adg_src",s.toLowerCase())}catch(e){}</script>
     {site.metaPixelId && (
       <script is:inline define:vars={{ pixelId: site.metaPixelId }}>
         !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
