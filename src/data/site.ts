@@ -20,7 +20,7 @@ export const site = {
   ctaUrl: "/quiz/",
   // Meta Pixel ID (Events Manager → Data sources). When set, every page
   // tracks PageView and each quiz submission tracks a Lead.
-  metaPixelId: "",
+  metaPixelId: "30680067241580290",
   location: { city: "", region: "", country: "US" }, // CONFIRM
   social: [] as string[], // full profile URLs: Instagram, YouTube, LinkedIn…
 };
