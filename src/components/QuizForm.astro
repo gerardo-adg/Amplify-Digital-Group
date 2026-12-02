@@ -275,20 +275,20 @@ const total = questions.length;
     type When = Record<string, string[]>;
     const rules = JSON.parse(root.dataset.priority ?? "{}") as {
       labels: { hot: string; warm: string; notFit: string };
-      byService: Record<string, { notFit: When[]; hot: When[] }>;
+      plans: { name: string; needs: string[]; notFit: When[]; hot: When[] }[];
     };
     // A field matches when any of its answers (several for checkboxes) is listed
     const matches = (when: When, data: FormData) =>
       Object.entries(when).every(([field, values]) => data.getAll(field).some((v) => values.includes(String(v))));
-    // Label each service they picked, then keep the best one
+    // Judge the lead on the first plan that covers every service it needs
+    // (ads + content, then ads, then content, then website)
     const priorityOf = (data: FormData) => {
-      const picked = data.getAll("service").map(String).filter((sv) => rules.byService[sv]);
-      if (!picked.length) return rules.labels.warm;
-      const each = picked.map((sv) => {
-        const r = rules.byService[sv];
-        return r.notFit.some((w) => matches(w, data)) ? 0 : r.hot.some((w) => matches(w, data)) ? 2 : 1;
-      });
-      return [rules.labels.notFit, rules.labels.warm, rules.labels.hot][Math.max(...each)];
+      const picked = data.getAll("service").map(String);
+      const plan = rules.plans.find((p) => p.needs.every((n) => picked.includes(n)));
+      if (!plan) return rules.labels.warm;
+      return plan.notFit.some((w) => matches(w, data)) ? rules.labels.notFit
+        : plan.hot.some((w) => matches(w, data)) ? rules.labels.hot
+        : rules.labels.warm;
     };
 
     // Keep the top of the quiz on screen as it changes height
@@ -441,7 +441,8 @@ const total = questions.length;
 
       const submit = form.querySelector<HTMLButtonElement>("[data-submit]")!;
       const err = contact.querySelector<HTMLElement>("[data-error]")!;
-      form.querySelector<HTMLInputElement>("[data-priority-field]")!.value = priorityOf(new FormData(form));
+      const priority = priorityOf(new FormData(form));
+      form.querySelector<HTMLInputElement>("[data-priority-field]")!.value = priority;
       submit.disabled = true;
       try {
         // Several picks for one question go to Netlify as one field: "Meta Ads, A Website"
@@ -451,7 +452,11 @@ const total = questions.length;
         const body = params.toString();
         const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
         if (!res.ok) throw new Error(String(res.status));
-        (window as unknown as { fbq?: Fbq }).fbq?.("track", "Lead");
+        // Meta optimizes for Lead, so only Hot and Warm leads count as one;
+        // "Not a fit" gets its own event (useful to see and to exclude)
+        const fbq = (window as unknown as { fbq?: Fbq }).fbq;
+        if (priority === rules.labels.notFit) fbq?.("trackCustom", "UnqualifiedLead");
+        else fbq?.("track", "Lead");
         const first = (new FormData(form).get("name") as string).trim().split(/\s+/)[0];
         if (first) form.querySelector<HTMLElement>("[data-done-title]")!.textContent = `You're all set, ${first}`;
         // Fill the last segment and flash the whole bar, then show the confirmation

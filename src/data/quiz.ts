@@ -97,33 +97,43 @@ export const quiz = {
     },
   ] satisfies Question[],
   // Each lead gets a hidden "priority" field so you know who to call first.
-  // Based on a $2K–$3K monthly fee: under $3K total leaves almost nothing for
-  // ads, and $5K+ leaves room for both the fee and a real ad budget.
-  // Each service they picked gets its own label: "Not a fit" if a notFit rule
-  // matches, else "Hot" if a hot rule matches, else "Warm". The lead gets the
-  // best of those (Hot, then Warm, then Not a fit), so a good fit for one
-  // service isn't thrown out for another. A rule matches when every listed
-  // question's answer is one of its options.
+  // The monthly budget has to cover everything they picked, so the lead is
+  // judged on one plan: ads + content together, else ads, else content, else
+  // the website (a website with ads or content follows the monthly plan; the
+  // website itself is quoted on the call). Pricing behind the numbers:
+  // ads = $3.5K–$6K setup + $2K/month + their ad spend; content ≈ $2K/month.
+  // A rule matches when every listed question's answer is one of its options.
   priority: {
     labels: { hot: "🔥 Hot", warm: "Warm", notFit: "Not a fit" },
-    byService: {
-      // The monthly budget decides it, not revenue: a $5K/month shop is a fit at any size
-      "Meta Ads": {
-        // Under $3K total leaves almost nothing for ads after a $2K–$3K fee
+    plans: [
+      {
+        name: "Ads + content",
+        needs: ["Meta Ads", "High-Quality Content"],
+        // $2K ads fee + $2K content + ad spend
+        notFit: [{ marketing_budget: ["Under $2K", "$2K–$3K", "$3K–$5K"] }],
+        hot: [{ timeline: soon, marketing_budget: ["$5K–$10K", "Over $10K"] }],
+      },
+      {
+        name: "Ads",
+        needs: ["Meta Ads"],
+        // Under $3K leaves less than $1K a month for ad spend after the $2K fee
         notFit: [{ marketing_budget: ["Under $2K", "$2K–$3K"] }],
         hot: [{ timeline: soon, marketing_budget: ["$3K–$5K", "$5K–$10K", "Over $10K"] }],
       },
-      "High-Quality Content": {
+      {
+        name: "Content",
+        needs: ["High-Quality Content"],
         notFit: [{ marketing_budget: ["Under $2K"] }],
         hot: [{ timeline: soon, marketing_budget: ["$2K–$3K", "$3K–$5K", "$5K–$10K", "Over $10K"] }],
       },
-      // With other services picked there's no website budget question, so this one is Warm
-      "A Website": {
+      {
+        name: "Website",
+        needs: ["A Website"],
         notFit: [{ website_budget: ["Under $1,500"] }],
         hot: [{ timeline: soon, website_budget: ["$1,500–$2,500", "Over $2,500"] }],
       },
-    },
-  } as { labels: { hot: string; warm: string; notFit: string }; byService: Record<string, { notFit: When[]; hot: When[] }> },
+    ],
+  } as { labels: { hot: string; warm: string; notFit: string }; plans: { name: string; needs: string[]; notFit: When[]; hot: When[] }[] },
   contact: {
     q: "Where should we reach you?",
     help: "We'll look over your answers and reach out to you personally. No spam, ever.",
