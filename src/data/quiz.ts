@@ -152,5 +152,10 @@ export const quiz = {
   done: {
     title: "You're all set",
     body: "Thanks! We've got your answers and we'll reach out to you personally soon.",
+    // Shown instead when the lead is labeled "Not a fit"
+    notFit: {
+      title: "Thanks",
+      body: "Based on your answers, we may not be the right fit right now, but we'll keep your info on file and reach out if that changes.",
+    },
   },
 };

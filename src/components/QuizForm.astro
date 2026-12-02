@@ -36,7 +36,7 @@ const total = questions.length;
     <p class="muted qz__lede">{quiz.intro}</p>
   </section>
 )}
-<div class:list={["quiz", card && "quiz--card"]} id="quiz" data-quiz-root data-priority={JSON.stringify(quiz.priority)} data-service-slugs={askService ? JSON.stringify(quiz.serviceBySlug) : undefined}>
+<div class:list={["quiz", card && "quiz--card"]} id="quiz" data-quiz-root data-not-fit={JSON.stringify(quiz.done.notFit)} data-priority={JSON.stringify(quiz.priority)} data-service-slugs={askService ? JSON.stringify(quiz.serviceBySlug) : undefined}>
   <!-- One segment per step (questions + contact). Fills and pulses as each step is done. -->
   <div class="qz__progress" data-progress-wrap>
     <ol class="qz__segs" aria-hidden="true">
@@ -100,7 +100,7 @@ const total = questions.length;
     <section class="step step--done" data-done tabindex="-1" hidden>
       <span class="done__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
       <h2 class="display done__title" data-done-title>{quiz.done.title}</h2>
-      <p class="muted done__body">{quiz.done.body}</p>
+      <p class="muted done__body" data-done-body>{quiz.done.body}</p>
       {!card && <a class="btn btn--ghost" href="/">Back to the site</a>}
     </section>
 
@@ -461,7 +461,13 @@ const total = questions.length;
         if (priority === rules.labels.notFit) fbq?.("trackCustom", "UnqualifiedLead", tag);
         else fbq?.("track", "Lead", tag);
         const first = (new FormData(form).get("name") as string).trim().split(/\s+/)[0];
-        if (first) form.querySelector<HTMLElement>("[data-done-title]")!.textContent = `You're all set, ${first}`;
+        const doneTitle = form.querySelector<HTMLElement>("[data-done-title]")!;
+        if (priority === rules.labels.notFit) {
+          // Not a fit: thank them without promising a call
+          const nf = JSON.parse(root.dataset.notFit!) as { title: string; body: string };
+          doneTitle.textContent = first ? `${nf.title}, ${first}` : nf.title;
+          form.querySelector<HTMLElement>("[data-done-body]")!.textContent = nf.body;
+        } else if (first) doneTitle.textContent = `You're all set, ${first}`;
         // Fill the last segment and flash the whole bar, then show the confirmation
         segs.forEach((seg) => { seg.classList.add("is-done"); seg.classList.remove("is-current"); });
         root.querySelector(".qz__segs")!.classList.add("is-complete");
