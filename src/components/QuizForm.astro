@@ -7,6 +7,7 @@
  */
 import Icon from "./Icon.astro";
 import { quiz } from "../data/quiz";
+import { site } from "../data/site";
 
 interface Props {
   // Card style for sitting inside the landing page hero
@@ -36,7 +37,7 @@ const total = questions.length;
     <p class="muted qz__lede">{quiz.intro}</p>
   </section>
 )}
-<div class:list={["quiz", card && "quiz--card"]} id="quiz" data-quiz-root data-not-fit={JSON.stringify(quiz.done.notFit)} data-priority={JSON.stringify(quiz.priority)} data-service-slugs={askService ? JSON.stringify(quiz.serviceBySlug) : undefined}>
+<div class:list={["quiz", card && "quiz--card"]} id="quiz" data-quiz-root data-pixel-id={site.metaPixelId || undefined} data-not-fit={JSON.stringify(quiz.done.notFit)} data-priority={JSON.stringify(quiz.priority)} data-service-slugs={askService ? JSON.stringify(quiz.serviceBySlug) : undefined}>
   <!-- One segment per step (questions + contact). Fills and pulses as each step is done. -->
   <div class="qz__progress" data-progress-wrap>
     <ol class="qz__segs" aria-hidden="true">
@@ -458,6 +459,22 @@ const total = questions.length;
         // "Not a fit" gets its own event (useful to see and to exclude)
         const fbq = (window as unknown as { fbq?: Fbq }).fbq;
         const tag = { content_name: sourceField.value };
+        // Advanced matching: hand Meta the lead's contact details with the event
+        // (the Pixel hashes them in the browser before sending)
+        if (fbq && root.dataset.pixelId) {
+          const d = new FormData(form);
+          const get = (k: string) => String(d.get(k) ?? "").trim();
+          const names = get("name").toLowerCase().split(/\s+/).filter(Boolean);
+          let phone = get("phone").replace(/\D/g, "");
+          if (phone.length === 10) phone = "1" + phone;
+          const user: Record<string, string> = { country: "us" };
+          if (get("email")) user.em = get("email").toLowerCase();
+          if (phone) user.ph = phone;
+          if (names[0]) user.fn = names[0];
+          if (names.length > 1) user.ln = names.slice(1).join(" ");
+          if (get("city")) user.ct = get("city").toLowerCase().replace(/[^a-z]/g, "");
+          fbq("init", root.dataset.pixelId, user);
+        }
         if (priority === rules.labels.notFit) fbq?.("trackCustom", "UnqualifiedLead", tag);
         else fbq?.("track", "Lead", tag);
         const first = (new FormData(form).get("name") as string).trim().split(/\s+/)[0];
