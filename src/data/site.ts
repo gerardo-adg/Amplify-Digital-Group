@@ -106,19 +106,19 @@ export const services: Service[] = [
     title: "High-quality content",
     short: "We come to your jobsites and film the work, the crew and you.",
     body: "We come to you, film the work and the people, and cut it for your ads, your site and your social.",
-    points: ["On-site shoots", "Short-form for Reels and TikTok", "Ad creative that stops the scroll"],
+    points: ["On-site shoots", "Short-form for Facebook and Instagram", "Ad creative that stops the scroll"],
     page: {
       seoTitle: "Video content for contractors",
       seoDescription:
-        "On-site video shoots for contractors and home-service businesses: ad creative, short-form for Reels and TikTok, and footage for your website.",
+        "On-site video shoots for contractors and home-service businesses: ad creative, short-form for Facebook and Instagram, and footage for your website.",
       headline: "Video that shows people why they should pick you.",
       intro:
-        "We come to you and film the work, the crew and the people behind the business. Then we cut it into ads, short-form videos for Reels and TikTok, and footage for your website.",
+        "We come to you and film the work, the crew and the people behind the business. Then we cut it into ads, short-form videos for Facebook and Instagram Reels, and footage for your website.",
       included: [
         { title: "On-site shoots", body: "We film at your jobs and your shop, where the real work happens." },
         { title: "Scripts and coaching", body: "Not comfortable on camera? We script it and guide you through every take." },
         { title: "Ad creative", body: "Videos built to stop the scroll and get people to reach out." },
-        { title: "Short-form for social", body: "Vertical cuts for Instagram Reels, Facebook and TikTok." },
+        { title: "Short-form for social", body: "Vertical cuts for Instagram Reels and Facebook." },
       ],
       forWho: "Owners who know their work is good but don't have the time, gear or know-how to show it off on video.",
     },
