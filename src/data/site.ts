@@ -285,7 +285,7 @@ export const stories: Story[] = [
   {
     id: "alyssa",
     name: "Alyssa",
-    business: "Arbor Evergreen Tree Care", // add " · City, CA" once confirmed
+    business: "Arbor Evergreen Tree Care · Sacramento, CA",
     when: "Almost 2 months in",
     headline: "From a dry spell to “so many people reaching out.”",
     cardQuote: "After they were running, we were getting so many people reaching out for our tree service company.",
@@ -295,8 +295,8 @@ export const stories: Story[] = [
     outcome:
       "We broke the script down for her and took our time on the shoot, then launched the ads quickly. Once they were running, so many people reached out for their tree service that people started recognizing her around town. The job in this video came from the campaign.",
     quote: "Gerardo and his team have really been an asset to our company.",
-    // Filmed at a job that came from their Meta ads campaign. Add uploadDate once posted.
-    video: { playbackId: "h5vbVl6CxcPXvyHFSVyowznHUj02SMG00OI4EjOD9PFNY", ratio: "9 / 16", posterTime: 2 },
+    // Filmed at a job that came from their Meta ads campaign. Posted December 9, 2026.
+    video: { playbackId: "h5vbVl6CxcPXvyHFSVyowznHUj02SMG00OI4EjOD9PFNY", ratio: "9 / 16", posterTime: 2, uploadDate: "2026-12-09T12:00:00-08:00" },
   },
 ];
 
@@ -323,7 +323,7 @@ export const proofCards = [
     detail: "Almost two months of Meta ads. So many people reached out that customers started recognizing her around town.",
     quote: "We were getting so many people reaching out for our tree service company.",
     name: "Alyssa",
-    business: "Arbor Evergreen Tree Care",
+    business: "Arbor Evergreen Tree Care · Sacramento, CA",
     video: { ...stories[1].video!, title: "Alyssa of Arbor Evergreen Tree Care on working with Amplify Digital Group", label: "Watch" },
   },
 ];
