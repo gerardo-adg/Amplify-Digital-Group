@@ -244,6 +244,8 @@ export const objections = [
 ];
 
 export type Story = {
+  // Anchor on the Results page (/results/#id)
+  id: string;
   name: string;
   business: string;
   concern: string;
@@ -253,6 +255,11 @@ export type Story = {
   when?: string;
   // Their own words about the concern, shown under it
   concernQuote?: string;
+  // Results page heading
+  headline: string;
+  // Compact card on the home page: a short quote and a one-line result
+  cardQuote: string;
+  cardResult: string;
   // Mux playback ID of their testimonial; `ratio` "9 / 16" for vertical
   video?: { playbackId: string; ratio?: string; posterTime?: number; uploadDate?: string };
   sample?: boolean;
@@ -260,8 +267,12 @@ export type Story = {
 // The worry they had before signing, what actually happened, and their words.
 export const stories: Story[] = [
   {
+    id: "giovanni",
     name: "Giovanni",
     business: "GM Roofing · Sacramento, CA",
+    headline: "From camera-shy to “highly recommend.”",
+    cardQuote: "Highly recommend them to anybody who's looking to market their services online.",
+    cardResult: "Camera-shy to confident in 30 days",
     when: "30 days in",
     concern: "He was super shy on camera.",
     concernQuote: "When I first started, I was super shy. I remember my first video, it took like 6 hours.",
@@ -270,6 +281,22 @@ export const stories: Story[] = [
     quote: "Overall, man, they're good people. Highly recommend them to anybody who's looking to market their services online.",
     // posterTime in seconds. Add uploadDate (e.g. "2026-10-20T12:00:00-07:00") to put it in the schema.
     video: { playbackId: "QhpTSe00snqvNVBNpveF5CXp0295WSHzSnKXA01WkwvLhI", ratio: "9 / 16", posterTime: 2 },
+  },
+  {
+    id: "alyssa",
+    name: "Alyssa",
+    business: "Arbor Evergreen Tree Care", // add " · City, CA" once confirmed
+    when: "Almost 2 months in",
+    headline: "From a dry spell to “so many people reaching out.”",
+    cardQuote: "After they were running, we were getting so many people reaching out for our tree service company.",
+    cardResult: "Out of a slow season in under 2 months",
+    concern: "They were in a slow stretch, and she was nervous about being on camera.",
+    concernQuote: "We were in a little bit of a dry spell for a little while, not really getting as much jobs as we wanted to.",
+    outcome:
+      "We broke the script down for her and took our time on the shoot, then launched the ads quickly. Once they were running, so many people reached out for their tree service that people started recognizing her around town. The job in this video came from the campaign.",
+    quote: "Gerardo and his team have really been an asset to our company.",
+    // Filmed at a job that came from their Meta ads campaign. Add uploadDate once posted.
+    video: { playbackId: "h5vbVl6CxcPXvyHFSVyowznHUj02SMG00OI4EjOD9PFNY", ratio: "9 / 16", posterTime: 2 },
   },
 ];
 
@@ -290,6 +317,14 @@ export const proofCards = [
     name: "Giovanni",
     business: "GM Roofing · Sacramento, CA",
     video: { ...stories[0].video!, title: "Giovanni of GM Roofing on working with Amplify Digital Group", label: "Watch" },
+  },
+  {
+    result: "Out of a slow season in under 2 months",
+    detail: "Almost two months of Meta ads. So many people reached out that customers started recognizing her around town.",
+    quote: "We were getting so many people reaching out for our tree service company.",
+    name: "Alyssa",
+    business: "Arbor Evergreen Tree Care",
+    video: { ...stories[1].video!, title: "Alyssa of Arbor Evergreen Tree Care on working with Amplify Digital Group", label: "Watch" },
   },
 ];
 
