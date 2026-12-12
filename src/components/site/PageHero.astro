@@ -27,12 +27,12 @@ const { title, callout, eyebrow, sub, subBold = false, underlineLast = false, wi
         </ol>
       </nav>
     )}
-    {eyebrow && <p class="eyebrow ph__eyebrow" data-reveal>{eyebrow}</p>}
-    {callout && <p class="ph__callout" data-reveal>{callout}</p>}
-    <h1 class:list={["display ph__title", wide && "ph__title--wide"]} data-reveal="lines">
+    {eyebrow && <p class="eyebrow ph__eyebrow">{eyebrow}</p>}
+    {callout && <p class="ph__callout">{callout}</p>}
+    <h1 class:list={["display ph__title", wide && "ph__title--wide"]}>
       {title.map((line, i) => <span class="l"><span class:list={["l__in", underlineLast && i === title.length - 1 && "ph__u"]}>{line}</span>{" "}</span>)}
     </h1>
-    {sub && <p class:list={["ph__sub", subBold ? "ph__sub--bold" : "muted"]} data-reveal style="--i:2">{sub}</p>}
-    {Astro.slots.has("default") && <div class="ph__ctas" data-reveal style="--i:3"><slot /></div>}
+    {sub && <p class:list={["ph__sub", subBold ? "ph__sub--bold" : "muted"]} >{sub}</p>}
+    {Astro.slots.has("default") && <div class="ph__ctas"><slot /></div>}
   </div>
 </section>
