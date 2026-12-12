@@ -16,8 +16,10 @@ interface Props {
   intro?: boolean;
   // Start by asking which service they want (the website's /quiz/ page)
   askService?: boolean;
+  // Solid purple card with white answer buttons (the ads landing page)
+  purple?: boolean;
 }
-const { card = false, intro = false, askService = false } = Astro.props;
+const { card = false, intro = false, askService = false, purple = false } = Astro.props;
 // With the service question, later questions follow the answer (each `show`).
 // Without it, keep only the questions for the default service (Meta ads).
 const questions = askService
@@ -37,7 +39,7 @@ const total = questions.length;
     <p class="muted qz__lede">{quiz.intro}</p>
   </section>
 )}
-<div class:list={["quiz", card && "quiz--card"]} id="quiz" data-quiz-root data-pixel-id={site.metaPixelId || undefined} data-not-fit={JSON.stringify(quiz.done.notFit)} data-priority={JSON.stringify(quiz.priority)} data-service-slugs={askService ? JSON.stringify(quiz.serviceBySlug) : undefined}>
+<div class:list={["quiz", card && "quiz--card", purple && "quiz--purple"]} id="quiz" data-quiz-root data-pixel-id={site.metaPixelId || undefined} data-not-fit={JSON.stringify(quiz.done.notFit)} data-priority={JSON.stringify(quiz.priority)} data-service-slugs={askService ? JSON.stringify(quiz.serviceBySlug) : undefined}>
   <!-- One segment per step (questions + contact). Fills and pulses as each step is done. -->
   <div class="qz__progress" data-progress-wrap>
     <ol class="qz__segs" aria-hidden="true">
@@ -242,6 +244,35 @@ const total = questions.length;
   .quiz--card .qz__back { color: var(--muted); }
   .quiz--card .eyebrow { color: var(--brand); }
   .quiz--card .qz__back:hover { color: var(--ink); }
+
+  /* Purple card, white answer buttons (landing page) */
+  .quiz--purple { background: var(--brand); color: #fff; box-shadow: 0 40px 100px -40px rgb(59 0 252 / 0.65); }
+  .quiz--purple .muted, .quiz--purple .step__help { color: rgb(255 255 255 / 0.82); }
+  .quiz--purple .qz__seg { background: rgb(255 255 255 / 0.25); }
+  .quiz--purple .qz__seg.is-current { background: linear-gradient(90deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.65), rgb(255 255 255 / 0.3)); background-size: 200% 100%; }
+  .quiz--purple .qz__seg span { background: #fff; }
+  .quiz--purple .opt__box { background: #fff; border-color: transparent; color: var(--ink); }
+  .quiz--purple .opt:hover .opt__box { background: #f1edff; border-color: transparent; }
+  .quiz--purple .opt__key { background: var(--brand-soft); border-color: transparent; color: var(--brand); }
+  .quiz--purple .opt__check { border-color: rgb(7 5 26 / 0.25); }
+  .quiz--purple .opt input:focus-visible + .opt__box { outline-color: #fff; }
+  .quiz--purple .opt input:checked + .opt__box { background: var(--brand-soft); border-color: #fff; box-shadow: 0 0 0 2px #fff; }
+  .quiz--purple .opt input:checked + .opt__box .opt__key { background: var(--brand); color: #fff; }
+  .quiz--purple .opt input:checked + .opt__box .opt__check { border-color: var(--brand); background-color: var(--brand); }
+  .quiz--purple .opt__sub { color: var(--muted); }
+  .quiz--purple .field span { color: rgb(255 255 255 / 0.88); }
+  .quiz--purple .field input { background: #fff; border-color: transparent; color: var(--ink); }
+  .quiz--purple .field input:focus { border-color: transparent; box-shadow: 0 0 0 3px rgb(255 255 255 / 0.55); }
+  .quiz--purple .field input[aria-invalid="true"] { border-color: #ff8a9b; box-shadow: 0 0 0 2px #ff8a9b; }
+  .quiz--purple .step__error { color: #ffd6dc; }
+  .quiz--purple .qz__optin, .quiz--purple .qz__consent { color: rgb(255 255 255 / 0.82); }
+  .quiz--purple .qz__optin input { accent-color: #fff; }
+  .quiz--purple .btn { --bg: #fff; color: var(--brand); }
+  .quiz--purple .btn:hover { box-shadow: 0 14px 40px -12px rgb(0 0 0 / 0.35); }
+  .quiz--purple .qz__back { color: rgb(255 255 255 / 0.8); }
+  .quiz--purple .qz__back:hover { color: #fff; }
+  .quiz--purple .done__icon { background: #fff; color: var(--brand); box-shadow: 0 0 0 10px rgb(255 255 255 / 0.22); }
+  .quiz--purple .done__body { color: rgb(255 255 255 / 0.85); }
 
   /* Phones: headings and buttons centered; answer cards stay left-aligned so they're easy to scan */
   @media (max-width: 899px) {

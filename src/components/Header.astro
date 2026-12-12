@@ -5,16 +5,21 @@
  */
 import Logo from "./Logo.astro";
 import { site } from "../data/site";
+// `light`: for a light page top (dark "DIGITAL GROUP" logo, light bar when scrolled)
+interface Props { light?: boolean }
+const { light = false } = Astro.props;
 ---
-<header class="hdr" data-header>
+<header class:list={["hdr", light && "hdr--light"]} data-header>
   <div class="wrap hdr__in">
-    <a href="#top" class="hdr__logo" aria-label={`${site.name}, back to top`}><Logo height={42} eager /></a>
+    <a href="#top" class="hdr__logo" aria-label={`${site.name}, back to top`}><Logo height={42} eager dark={light} /></a>
   </div>
 </header>
 
 <style>
   .hdr { position: fixed; inset: 0 0 auto; z-index: 50; color: #fff; transition: background 0.4s var(--ease), backdrop-filter 0.4s; }
   .hdr.is-scrolled { background: rgb(7 5 26 / 0.94); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 1px 0 var(--line-dark); }
+  .hdr--light { color: var(--ink); }
+  .hdr--light.is-scrolled { background: rgb(245 243 251 / 0.94); box-shadow: 0 1px 0 var(--line); }
   .hdr__in { display: flex; align-items: center; justify-content: center; height: 76px; }
   .hdr__logo { display: block; transition: opacity 0.3s; }
   .hdr__logo:hover { opacity: 0.85; }
