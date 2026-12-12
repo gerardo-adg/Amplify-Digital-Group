@@ -135,8 +135,10 @@ const title = `Meta ads for contractors: we'll bring the jobs to you | ${site.na
   @keyframes drift { to { transform: translate3d(8vw, 6vw, 0) scale(1.15); } }
   .hero__grid { position: absolute; inset: 0; background-image: linear-gradient(var(--line-dark) 1px, transparent 1px), linear-gradient(90deg, var(--line-dark) 1px, transparent 1px); background-size: 72px 72px; mask-image: radial-gradient(ellipse 70% 55% at 50% 30%, #000 20%, transparent 75%); opacity: 0.5; }
   .hero__in { position: relative; display: flex; flex-direction: column; align-items: center; }
-  .hero__title { font-size: clamp(2.2rem, 3.3vw, 3.1rem); max-width: 22ch; text-wrap: balance; }
+  .hero__title { font-size: clamp(2.2rem, 3.3vw, 3.1rem); max-width: 26ch; text-wrap: balance; }
   .hero__title .l { white-space: normal; }
+  /* Keep "you get your money back." on one line */
+  .hero__title .l--promise { white-space: nowrap; }
   /* Callout: who it's for, in plain bold type above the headline */
   .hero__callout {
     display: table; margin: 0 auto 1.1rem;
@@ -154,8 +156,9 @@ const title = `Meta ads for contractors: we'll bring the jobs to you | ${site.na
   @media (max-width: 899px) {
     .hero { padding-top: 5rem; }
     /* Phones: title case at a size where each sentence fits on one line, so the headline is two lines */
-    .hero__title { font-size: min(7.4vw, 2.1rem); font-stretch: 100%; text-transform: none; line-height: 1.15; max-width: none; }
+    .hero__title { font-size: min(7vw, 2.1rem); font-stretch: 100%; text-transform: none; line-height: 1.15; max-width: none; }
     .hero__title .l { white-space: normal; }
+    .hero__title .l--promise { white-space: nowrap; }
     .hero__sub { margin-top: 0.75rem; font-size: 1rem; }
     .hero__callout { margin-bottom: 0.7rem; font-size: 1rem; }
     .hero__quiz { margin-top: 1.25rem; }
