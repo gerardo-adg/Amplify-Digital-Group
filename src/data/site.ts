@@ -28,10 +28,11 @@ export const site = {
 export const hero = {
   // Call out who it's for, say what they already believe, then promise the dream.
   // Headline test variants (2, 3…) will sit alongside this one.
-  callout: "Contractors & Home-Service Owners:",
-  title: ["You Can Handle More Jobs.", "We'll Bring Them to You."],
+  // Previous version: "Contractors & Home-Service Owners:" / "You Can Handle More Jobs. We'll Bring Them to You."
+  callout: "Contractors:",
+  title: ["If our ads don't pay for themselves in 30 days,", "you get your money back."],
   subheadline:
-    "We script, film, launch and manage your Meta ads, so you can do what you do best.",
+    "We only win when you win. We come out to your job sites, film you and your crew, and run the ads for you.",
   // What they get, then how they get it
   primaryCta: "Apply Now",
   ctaNote: "3 quick questions · About 30 seconds · We'll call you personally",

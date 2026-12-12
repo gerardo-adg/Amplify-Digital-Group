@@ -320,11 +320,28 @@ const total = questions.length;
     const nextIdx = () => { sync(); return steps.indexOf(visible().find((s) => steps.indexOf(s) > current) ?? steps[steps.length - 1]); };
     const prevIdx = () => { const v = visible().filter((s) => steps.indexOf(s) < current); return v.length ? steps.indexOf(v[v.length - 1]) : 0; };
 
+    // Drop-off tracking: one custom Pixel event per question answered and one
+    // when the contact step appears, each sent once per visit. Custom events,
+    // so campaigns optimizing for Lead aren't affected. Names: Quiz_<question>.
+    const tracked = new Set<string>();
+    const trackStep = (name: string) => {
+      if (tracked.has(name)) return;
+      tracked.add(name);
+      const fbq = (window as unknown as { fbq?: Fbq }).fbq;
+      fbq?.("trackCustom", `Quiz_${name}`, { content_name: form.querySelector<HTMLInputElement>("[data-source-field]")?.value });
+    };
+
     function show(i: number, dir = 1) {
       sync();
+      const left = steps[current];
       steps[current].classList.remove("is-active", "is-back");
       current = i;
       const step = steps[current];
+      if (dir > 0 && left !== step) {
+        const answered = left.querySelector<HTMLInputElement>(".opt input")?.name;
+        if (answered) trackStep(answered);
+        if (step.classList.contains("step--contact")) trackStep("contact_shown");
+      }
       step.classList.add("is-active");
       step.classList.toggle("is-back", dir < 0);
       if (intro) intro.hidden = current > 0;
