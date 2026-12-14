@@ -12,7 +12,8 @@
   --muted: #5b5873;
   --muted-dark: #a9a5c4;
 
-  --font-display: "Archivo Variable", "Arial Black", sans-serif;
+  /* Headlines: Inter Black (an Aktiv Grotesk / Helvetica-style grotesk), same family as the body text */
+  --font-display: "Inter Variable", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Inter Variable", system-ui, sans-serif;
 
   --wrap: 1240px;
@@ -54,11 +55,9 @@ p { margin: 0; }
 
 /* Display type: the expanded italic echoes the wordmark */
 .display {
-  font-weight: 850;
-  font-stretch: 125%;
-  font-style: italic;
+  font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
 }
 /* Pre-headlines: plain brand-purple text, normal capitals, no dash */
 .eyebrow {
