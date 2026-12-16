@@ -23,8 +23,8 @@ const { card = false, intro = false, askService = false, purple = false } = Astr
 // With the service question, later questions follow the answer (each `show`).
 // Without it, keep only the questions for the default service (Meta ads).
 const questions = askService
-  ? [quiz.service, ...quiz.questions]
-  : quiz.questions.filter((q) => [q.show, q.showOnly].every((w) => !w || !w.service || w.service.includes(quiz.serviceDefault)));
+  ? [quiz.service, ...quiz.questions.filter((q) => !q.off)]
+  : quiz.questions.filter((q) => !q.off && [q.show, q.showOnly].every((w) => !w || !w.service || w.service.includes(quiz.serviceDefault)));
 // Which earlier answers a question depends on (read by the script)
 const showRule = (q: (typeof questions)[number]) =>
   askService && (q.show || q.showOnly) ? JSON.stringify({ any: q.show ?? {}, only: q.showOnly ?? {} }) : undefined;

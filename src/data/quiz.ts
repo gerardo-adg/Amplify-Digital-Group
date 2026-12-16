@@ -13,6 +13,8 @@ export type Question = {
   show?: Record<string, string[]>;
   // Like `show`, but every answer must be one of these (e.g. only "A Website" picked)
   showOnly?: Record<string, string[]>;
+  // Switched off: kept here so it's easy to bring back, but not asked
+  off?: boolean;
   display?: Record<string, { label: string; sub?: string }>;
 };
 type When = Record<string, string[]>;
@@ -77,6 +79,8 @@ export const quiz = {
     // website is all they picked.
     {
       name: "marketing_budget",
+      // OFF for now (Dec 2026): while lead volume is low, every submission counts as a Lead
+      off: true,
       show: { service: ["Meta Ads", "High-Quality Content"] },
       q: "What's your total monthly marketing budget?",
       help: "Everything you'd spend each month, including our service. A ballpark is fine.",
@@ -84,6 +88,7 @@ export const quiz = {
     },
     {
       name: "website_budget",
+      off: true,
       showOnly: { service: ["A Website"] },
       q: "What's your budget for the website?",
       help: "A one-time cost. A ballpark is fine.",
@@ -97,35 +102,14 @@ export const quiz = {
   // website itself is quoted on the call). Pricing behind the numbers:
   // ads = $3.5K–$6K setup + $2K/month + their ad spend; content ≈ $2K/month.
   // A rule matches when every listed question's answer is one of its options.
+  // While the budget questions are off (see `off` above), there's no "Not a fit":
+  // every submission is a Lead for the Meta Pixel. Hot = wants to start within
+  // 30 days, Warm = later. To go back, remove `off: true` from the budget
+  // questions and swap `plans` for `plansWithBudget` below.
   priority: {
     labels: { hot: "🔥 Hot", warm: "Warm", notFit: "Not a fit" },
     plans: [
-      {
-        name: "Ads + content",
-        needs: ["Meta Ads", "High-Quality Content"],
-        // $2K ads fee + $2K content + ad spend
-        notFit: [{ marketing_budget: ["Under $2K", "$2K–$3K", "$3K–$5K"] }],
-        hot: [{ timeline: soon, marketing_budget: ["$5K–$10K", "Over $10K"] }],
-      },
-      {
-        name: "Ads",
-        needs: ["Meta Ads"],
-        // Under $3K leaves less than $1K a month for ad spend after the $2K fee
-        notFit: [{ marketing_budget: ["Under $2K", "$2K–$3K"] }],
-        hot: [{ timeline: soon, marketing_budget: ["$3K–$5K", "$5K–$10K", "Over $10K"] }],
-      },
-      {
-        name: "Content",
-        needs: ["High-Quality Content"],
-        notFit: [{ marketing_budget: ["Under $2K"] }],
-        hot: [{ timeline: soon, marketing_budget: ["$2K–$3K", "$3K–$5K", "$5K–$10K", "Over $10K"] }],
-      },
-      {
-        name: "Website",
-        needs: ["A Website"],
-        notFit: [{ website_budget: ["Under $1,500"] }],
-        hot: [{ timeline: soon, website_budget: ["$1,500–$2,500", "Over $2,500"] }],
-      },
+      { name: "Any", needs: [], notFit: [], hot: [{ timeline: soon }] },
     ],
   } as { labels: { hot: string; warm: string; notFit: string }; plans: { name: string; needs: string[]; notFit: When[]; hot: When[] }[] },
   contact: {
@@ -158,4 +142,38 @@ export const quiz = {
       body: "Based on your answers, we may not be the right fit right now, but we'll keep your info on file and reach out if that changes.",
     },
   },
+};
+
+// Lead labels used when the budget questions are on. The monthly budget has to
+// cover everything they picked: ads + content, else ads, else content, else website.
+// Pricing behind the numbers: ads = $3.5K–$6K setup + $2K/month + ad spend; content ≈ $2K/month.
+export const plansWithBudget = {
+  plans: [
+      {
+        name: "Ads + content",
+        needs: ["Meta Ads", "High-Quality Content"],
+        // $2K ads fee + $2K content + ad spend
+        notFit: [{ marketing_budget: ["Under $2K", "$2K–$3K", "$3K–$5K"] }],
+        hot: [{ timeline: soon, marketing_budget: ["$5K–$10K", "Over $10K"] }],
+      },
+      {
+        name: "Ads",
+        needs: ["Meta Ads"],
+        // Under $3K leaves less than $1K a month for ad spend after the $2K fee
+        notFit: [{ marketing_budget: ["Under $2K", "$2K–$3K"] }],
+        hot: [{ timeline: soon, marketing_budget: ["$3K–$5K", "$5K–$10K", "Over $10K"] }],
+      },
+      {
+        name: "Content",
+        needs: ["High-Quality Content"],
+        notFit: [{ marketing_budget: ["Under $2K"] }],
+        hot: [{ timeline: soon, marketing_budget: ["$2K–$3K", "$3K–$5K", "$5K–$10K", "Over $10K"] }],
+      },
+      {
+        name: "Website",
+        needs: ["A Website"],
+        notFit: [{ website_budget: ["Under $1,500"] }],
+        hot: [{ timeline: soon, website_budget: ["$1,500–$2,500", "Over $2,500"] }],
+      },
+    ]
 };
