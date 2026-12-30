@@ -140,15 +140,16 @@ export const quiz = {
     calendarUrl: "https://api.leadconnectorhq.com/widget/booking/GLax0Ieb6LZBMNVJs4LE",
     received: "Answers received",
     eyebrow: "Last step",
-    title: "Book your strategy call",
-    body: "Pick a time that works for you. We'll talk through your business and show you exactly how we'd bring you more jobs.",
+    title: "Book your video strategy call",
+    body: "Pick a time for a quick video call. We'll talk face to face about your business and show you exactly how we'd bring you more jobs.",
     coverTitle: "What we'll cover",
     covers: [
       "Where your jobs come from today, and what's keeping you from getting more",
       "How our video ads would work for your trade and the area you serve",
       "Pricing, timeline, and whether we're a good fit for your business",
     ],
-    meta: ["About 45 minutes", "Phone or video, your choice", "Free, no obligation"],
+    // The first tag gets a camera icon so it's obvious the call is on video
+    meta: ["Video call", "About 45 minutes", "Free, no obligation"],
     later: "Can't pick a time right now? No problem. We'll reach out to you personally.",
   },
   done: {

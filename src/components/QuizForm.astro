@@ -108,7 +108,7 @@ const total = questions.length;
           <h2 class="display bk__title">{quiz.booking.title}</h2>
           <p class="muted bk__body">{quiz.booking.body}</p>
           <ul class="bk__meta">
-            {quiz.booking.meta.map((m) => <li>{m}</li>)}
+            {quiz.booking.meta.map((m, i) => <li class:list={[i === 0 && "bk__meta-video"]}>{i === 0 && <Icon name="video" size={16} />}{m}</li>)}
           </ul>
           <div class="bk__cover">
             <p class="bk__cover-h">{quiz.booking.coverTitle}</p>
@@ -255,7 +255,8 @@ const total = questions.length;
   .bk__title { font-size: clamp(1.9rem, 4.4vw, 2.9rem); margin-top: 0.35rem; line-height: 1.02; text-wrap: balance; }
   .bk__body { max-width: 34rem; margin: 0.9rem auto 0; font-size: 1.05rem; }
   .bk__meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; list-style: none; margin: 1.1rem 0 0; padding: 0; }
-  .bk__meta li { padding: 0.4rem 0.85rem; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-size: 0.88rem; font-weight: 700; }
+  .bk__meta li { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.85rem; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-size: 0.88rem; font-weight: 700; }
+  .bk__meta-video { background: var(--brand) !important; color: #fff !important; }
   .bk__cover { max-width: 34rem; margin: 1.5rem auto 0; padding: 1.1rem 1.25rem; border-radius: 16px; background: var(--paper-2); border: 1px solid var(--line); text-align: left; }
   .bk__cover-h { font-weight: 800; font-size: 0.95rem; }
   .bk__cover ul { list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; gap: 0.55rem; }
