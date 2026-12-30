@@ -116,6 +116,7 @@ const total = questions.length;
               {quiz.booking.covers.map((c) => <li><span class="bk__tick" aria-hidden="true"><Icon name="check" size={14} /></span>{c}</li>)}
             </ul>
           </div>
+          <p class="bk__cover-short">{quiz.booking.coverShort}</p>
           <div class="bk__cal" data-bk-cal>
             {!quiz.booking.calendarUrl && <div class="bk__ph"><Icon name="check" size={18} /> Your booking calendar will appear here</div>}
           </div>
@@ -262,6 +263,7 @@ const total = questions.length;
   .bk__cover ul { list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; gap: 0.55rem; }
   .bk__cover li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.97rem; line-height: 1.45; }
   .bk__tick { flex: none; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 0.05rem; border-radius: 50%; background: var(--brand); color: #fff; }
+  .bk__cover-short { display: none; }
   .bk__cal { margin-top: 1.5rem; min-height: 120px; }
   .bk__cal :global(iframe) { display: block; width: 100%; min-height: 640px; border: 0; border-radius: 14px; }
   .bk__ph { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 420px; border: 2px dashed rgb(59 0 252 / 0.3); border-radius: 16px; background: #faf9ff; color: var(--brand); font-weight: 700; }
@@ -269,7 +271,9 @@ const total = questions.length;
   @media (max-width: 600px) {
     .bk__meta { gap: 0.35rem; }
     .bk__meta li { padding: 0.3rem 0.65rem; font-size: 0.78rem; }
-    .bk__cover { padding: 1rem; }
+    .bk__cover { display: none; }
+    .bk__cover-short { display: block; max-width: 30rem; margin: 1rem auto 0; font-size: 0.95rem; font-weight: 600; line-height: 1.45; color: var(--ink); }
+    .bk__cal { margin-top: 1rem; }
     .bk__cal :global(iframe) { min-height: 720px; }
     .bk__ph { min-height: 320px; }
   }

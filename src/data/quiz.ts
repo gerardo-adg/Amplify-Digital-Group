@@ -143,6 +143,8 @@ export const quiz = {
     title: "Book your video strategy call",
     body: "Pick a time for a quick video call. We'll talk face to face about your business and show you exactly how we'd bring you more jobs.",
     coverTitle: "What we'll cover",
+    // Phones show this one line instead of the full list, so the calendar comes up sooner
+    coverShort: "We'll cover where your jobs come from, how our video ads would work for you, and pricing.",
     covers: [
       "Where your jobs come from today, and what's keeping you from getting more",
       "How our video ads would work for your trade and the area you serve",
