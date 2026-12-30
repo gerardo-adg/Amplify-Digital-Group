@@ -133,6 +133,24 @@ export const quiz = {
     consent:
       "By clicking Apply Now, you agree that Amplify Digital Group LLC may call and email you about your inquiry and our services. Consent isn't a condition of any purchase.",
   },
+  // After they submit: book a strategy call right there (GoHighLevel calendar).
+  // Paste the calendar's booking link in `calendarUrl` (e.g.
+  // https://api.leadconnectorhq.com/widget/booking/XXXX). Empty = placeholder box.
+  booking: {
+    calendarUrl: "https://api.leadconnectorhq.com/widget/booking/GLax0Ieb6LZBMNVJs4LE",
+    received: "Answers received",
+    eyebrow: "Last step",
+    title: "Book your strategy call",
+    body: "Pick a time that works for you. We'll talk through your business and show you exactly how we'd bring you more jobs.",
+    coverTitle: "What we'll cover",
+    covers: [
+      "Where your jobs come from today, and what's keeping you from getting more",
+      "How our video ads would work for your trade and the area you serve",
+      "Pricing, timeline, and whether we're a good fit for your business",
+    ],
+    meta: ["About 45 minutes", "Phone or video, your choice", "Free, no obligation"],
+    later: "Can't pick a time right now? No problem. We'll reach out to you personally.",
+  },
   done: {
     title: "You're all set",
     body: "Thanks! We've got your answers and we'll reach out to you personally soon.",

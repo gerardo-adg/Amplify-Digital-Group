@@ -262,7 +262,9 @@ const title = `Meta ads for contractors: we'll bring the jobs to you | ${site.na
     let typing = false;
     const visibleStops = new Set<Element>();
     const update = () => {
-      const on = pastQuiz && !typing && visibleStops.size === 0;
+      // No "Apply Now" bar once they've applied (booking step is showing)
+      const finished = !!quiz.querySelector("[data-done]:not([hidden])");
+      const on = pastQuiz && !typing && !finished && visibleStops.size === 0;
       bar.classList.toggle("is-on", on);
       bar.setAttribute("aria-hidden", String(!on));
       bar.querySelector("a")?.setAttribute("tabindex", on ? "0" : "-1");
@@ -283,5 +285,7 @@ const title = `Meta ads for contractors: we'll bring the jobs to you | ${site.na
       update();
     });
     quiz.addEventListener("focusout", () => { typing = false; update(); });
+    const done = quiz.querySelector("[data-done]");
+    if (done) new MutationObserver(update).observe(done, { attributes: true, attributeFilter: ["hidden"] });
   }
 </script>

@@ -101,10 +101,33 @@ const total = questions.length;
     </fieldset>
 
     <section class="step step--done" data-done tabindex="-1" hidden>
+      {quiz.booking ? (
+        <div class="bk" data-booking data-calendar={quiz.booking.calendarUrl || undefined}>
+          <p class="bk__ok"><span aria-hidden="true">✓</span> <span data-bk-ok>{quiz.booking.received}</span></p>
+          <p class="bk__eyebrow">{quiz.booking.eyebrow}</p>
+          <h2 class="display bk__title">{quiz.booking.title}</h2>
+          <p class="muted bk__body">{quiz.booking.body}</p>
+          <ul class="bk__meta">
+            {quiz.booking.meta.map((m) => <li>{m}</li>)}
+          </ul>
+          <div class="bk__cover">
+            <p class="bk__cover-h">{quiz.booking.coverTitle}</p>
+            <ul>
+              {quiz.booking.covers.map((c) => <li><span class="bk__tick" aria-hidden="true"><Icon name="check" size={14} /></span>{c}</li>)}
+            </ul>
+          </div>
+          <div class="bk__cal" data-bk-cal>
+            {!quiz.booking.calendarUrl && <div class="bk__ph"><Icon name="check" size={18} /> Your booking calendar will appear here</div>}
+          </div>
+          <p class="bk__later">{quiz.booking.later}</p>
+        </div>
+      ) : null}
+      <div class:list={["done__plain", quiz.booking && "done__plain--off"]}>
       <span class="done__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
       <h2 class="display done__title" data-done-title>{quiz.done.title}</h2>
       <p class="muted done__body" data-done-body>{quiz.done.body}</p>
       {!card && <a class="btn btn--ghost" href="/">Back to the site</a>}
+      </div>
     </section>
 
     <nav class="qz__nav" data-nav>
@@ -222,6 +245,33 @@ const total = questions.length;
   @keyframes pop { from { transform: scale(0.4); opacity: 0; } }
   .done__title { font-size: clamp(2rem, 5vw, 3.2rem); margin-top: 1.5rem; }
   .done__body { max-width: 30rem; margin: 1rem auto 1.5rem; font-size: 1.1rem; }
+  .done__plain--off { display: none; }
+
+  /* Booking step: book a strategy call right after the quiz */
+  .quiz--card.is-booking { max-width: 900px; transition: max-width 0.5s var(--ease); }
+  .bk { text-align: center; }
+  .bk__ok { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.85rem; border-radius: 999px; background: #e7f8ee; color: #137a3f; font-size: 0.88rem; font-weight: 700; }
+  .bk__eyebrow { margin-top: 1.25rem; color: var(--brand); font-weight: 700; font-size: 1rem; }
+  .bk__title { font-size: clamp(1.9rem, 4.4vw, 2.9rem); margin-top: 0.35rem; line-height: 1.02; text-wrap: balance; }
+  .bk__body { max-width: 34rem; margin: 0.9rem auto 0; font-size: 1.05rem; }
+  .bk__meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; list-style: none; margin: 1.1rem 0 0; padding: 0; }
+  .bk__meta li { padding: 0.4rem 0.85rem; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-size: 0.88rem; font-weight: 700; }
+  .bk__cover { max-width: 34rem; margin: 1.5rem auto 0; padding: 1.1rem 1.25rem; border-radius: 16px; background: var(--paper-2); border: 1px solid var(--line); text-align: left; }
+  .bk__cover-h { font-weight: 800; font-size: 0.95rem; }
+  .bk__cover ul { list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; gap: 0.55rem; }
+  .bk__cover li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.97rem; line-height: 1.45; }
+  .bk__tick { flex: none; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 0.05rem; border-radius: 50%; background: var(--brand); color: #fff; }
+  .bk__cal { margin-top: 1.5rem; min-height: 120px; }
+  .bk__cal :global(iframe) { display: block; width: 100%; min-height: 640px; border: 0; border-radius: 14px; }
+  .bk__ph { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 420px; border: 2px dashed rgb(59 0 252 / 0.3); border-radius: 16px; background: #faf9ff; color: var(--brand); font-weight: 700; }
+  .bk__later { margin-top: 1.1rem; font-size: 0.9rem; color: var(--muted); }
+  @media (max-width: 600px) {
+    .bk__meta { gap: 0.35rem; }
+    .bk__meta li { padding: 0.3rem 0.65rem; font-size: 0.78rem; }
+    .bk__cover { padding: 1rem; }
+    .bk__cal :global(iframe) { min-height: 720px; }
+    .bk__ph { min-height: 320px; }
+  }
 
   /* White card version (landing page hero): dark text on white so the form pops off the dark hero */
   .quiz--card { background: #fff; color: var(--ink); border-color: transparent; box-shadow: 0 40px 120px -30px rgb(59 0 252 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.1); backdrop-filter: none; }
@@ -533,6 +583,35 @@ const total = questions.length;
           doneTitle.textContent = first ? `${nf.title}, ${first}` : nf.title;
           form.querySelector<HTMLElement>("[data-done-body]")!.textContent = nf.body;
         } else if (first) doneTitle.textContent = `You're all set, ${first}`;
+        // Booking step: personalize, widen the card and load the calendar (only now, so it costs nothing before)
+        const booking = form.querySelector<HTMLElement>("[data-booking]");
+        if (booking) {
+          if (first) booking.querySelector<HTMLElement>("[data-bk-ok]")!.textContent = `Thanks, ${first}! Answers received`;
+          root.classList.add("is-booking");
+          const cal = booking.dataset.calendar;
+          if (cal) {
+            const d = new FormData(form);
+            const names = String(d.get("name") ?? "").trim().split(/\s+/);
+            const url = new URL(cal);
+            // Pre-fill the booking form so they don't type it twice
+            const fill: Record<string, string> = { first_name: names[0] ?? "", last_name: names.slice(1).join(" "), email: String(d.get("email") ?? ""), phone: String(d.get("phone") ?? "") };
+            for (const [k, v] of Object.entries(fill)) if (v) url.searchParams.set(k, v);
+            const frame = document.createElement("iframe");
+            frame.src = url.toString();
+            frame.title = "Book your strategy call";
+            frame.setAttribute("scrolling", "no");
+            frame.id = "bk-calendar-" + Date.now();
+            booking.querySelector("[data-bk-cal]")!.appendChild(frame);
+            // GoHighLevel's helper that sizes the calendar to its content
+            if (!document.querySelector("script[data-ghl-embed]")) {
+              const s = document.createElement("script");
+              s.src = "https://link.msgsndr.com/js/form_embed.js";
+              s.async = true;
+              s.dataset.ghlEmbed = "";
+              document.body.appendChild(s);
+            }
+          }
+        }
         // Fill the last segment and flash the whole bar, then show the confirmation
         segs.forEach((seg) => { seg.classList.add("is-done"); seg.classList.remove("is-current"); });
         root.querySelector(".qz__segs")!.classList.add("is-complete");
